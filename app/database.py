@@ -5,6 +5,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 class Settings(BaseSettings):
     DATABASE_URL: str
+    secret_key: str
 
     model_config = SettingsConfigDict(env_file=".env")
 

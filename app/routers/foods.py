@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models, schemas, oauth2
 from ..database import get_db
 
 router = APIRouter(prefix="/foods", tags=["foods"])
@@ -26,8 +26,9 @@ def get_food(food_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/", response_model=schemas.FoodResponse, status_code=201)
-def create_food(data: schemas.FoodCreate, db: Session = Depends(get_db)):
-    print(data)
+def create_food(data: schemas.FoodCreate, db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user)):
+    
+    print(current_user.id)
     food = models.Food(**data.model_dump())
     db.add(food)
     db.commit()
@@ -36,7 +37,7 @@ def create_food(data: schemas.FoodCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/{food_id}", response_model=schemas.FoodResponse)
-def update_food(food_id: int, data: schemas.FoodCreate, db: Session = Depends(get_db)):
+def update_food(food_id: int, data: schemas.FoodCreate, db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user)):
     food = db.get(models.Food, food_id)
     if not food:
         raise HTTPException(status_code=404, detail="Food not found")
@@ -48,7 +49,7 @@ def update_food(food_id: int, data: schemas.FoodCreate, db: Session = Depends(ge
 
 
 @router.delete("/{food_id}", status_code=204)
-def delete_food(food_id: int, db: Session = Depends(get_db)):
+def delete_food(food_id: int, db: Session = Depends(get_db), current_user = Depends(oauth2.get_current_user)):
     food = db.get(models.Food, food_id)
     if not food:
         raise HTTPException(status_code=404, detail="Food not found")

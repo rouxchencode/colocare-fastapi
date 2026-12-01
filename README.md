@@ -9,12 +9,38 @@
 - Python、FastAPI
 - PostgreSQL
 - SQLAlchemy（ORM）、Pydantic（資料驗證）
+- JWT（登入驗證）、bcrypt（密碼雜湊）
 - pytest、GitHub Actions（測試與 CI）
 
 ## 功能
 
-- 食物資料（food）的新增、查詢、修改、刪除（CRUD）
+- 使用者註冊（密碼以 bcrypt 雜湊後存入資料庫，不存明碼）
+- 使用者登入，成功後發出 JWT access token
+- 食物資料（food）的查詢、搜尋（公開，不用登入）
+- 食物資料的新增、修改、刪除（需要登入，沒帶 token 會回傳 401）
 - 自動產生的 API 文件（`/docs`）
+
+## API 一覽
+
+| 方法 | 路徑 | 說明 | 需要登入 |
+| --- | --- | --- | --- |
+| POST | `/users` | 註冊 | 否 |
+| POST | `/login` | 登入，取得 token | 否 |
+| GET | `/foods/` | 食物列表 | 否 |
+| GET | `/foods/search` | 搜尋食物 | 否 |
+| GET | `/foods/{food_id}` | 查詢單筆食物 | 否 |
+| POST | `/foods/` | 新增食物 | 是 |
+| PUT | `/foods/{food_id}` | 修改食物 | 是 |
+| DELETE | `/foods/{food_id}` | 刪除食物 | 是 |
+
+## 登入驗證流程
+
+1. 用 `POST /users` 註冊帳號
+2. 用 `POST /login` 送出 email 與密碼，取得 `access_token`
+3. 呼叫需要登入的路由時，在 Header 帶上 `Authorization: Bearer <access_token>`
+4. 伺服器檢查 token，正確才執行，沒有或錯誤回傳 401
+
+在 `/docs` 頁面可以直接測試：點右上角 **Authorize**，輸入 email（填在 username 欄）與密碼，登入後再操作有鎖頭的路由。
 
 ## API 文件截圖
 
@@ -30,7 +56,7 @@ cd colocare-fastapi
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # 再改成你自己的資料庫帳密
+cp .env.example .env   # 再改成你自己的資料庫帳密與 SECRET_KEY
 uvicorn app.main:app --reload
 ```
 
