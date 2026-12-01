@@ -37,7 +37,7 @@ def test_post_food():
     "fat_ratio": 1.2,
     "gas_label": False
 })
-    assert response.status_code == 201
+    assert response.status_code == 201, response.text
     assert response.json()["food_name"] == "測試白飯"
 
 
