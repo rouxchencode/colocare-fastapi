@@ -30,13 +30,14 @@ def test_get_food_search():
     response = client.get("/foods/search", params={"keyword": "米"})
     assert response.status_code == 200
 
-def test_post_food():
+def test_post_food(auth_headers):
     response = client.post("/foods/", json= {
     "food_name": "測試白飯",
     "crude_fiber": 0.5,
     "fat_ratio": 1.2,
     "gas_label": False
-})
+    }, headers=auth_headers)
+    
     assert response.status_code == 201, response.text
     assert response.json()["food_name"] == "測試白飯"
 
