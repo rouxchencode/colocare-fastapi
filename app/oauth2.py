@@ -42,11 +42,11 @@ def verify_access_token(token: str, credentials_exception):
         token_data = schemas.TokenData(id=user_id)
         return token_data
     
-    # except JWTError:
-    #     raise credentials_exception
-    except JWTError as e:
-        print("JWT 錯誤:", e)
+    except JWTError:
         raise credentials_exception
+    # except JWTError as e:
+    #     print("JWT 錯誤:", e)
+    #     raise credentials_exception
 
 
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(database.get_db)):
@@ -58,6 +58,6 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     token_data = verify_access_token(token, credentials_exception)
     user = db.query(models.User).filter(models.User.id == token_data.id).first()
     if user is None:
-        print("找不到使用者 id:", token_data.id)
+        # print("找不到使用者 id:", token_data.id)
         raise credentials_exception
     return user 

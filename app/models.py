@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Numeric, Boolean, DateTime, func
+from sqlalchemy import Column, ForeignKey, Integer, String, Numeric, Boolean, DateTime, func
 from .database import Base
 
 
@@ -12,6 +12,7 @@ class Food(Base):
     gas_label = Column(Boolean, default=False)
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
+    owner_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
 
 class User(Base):
