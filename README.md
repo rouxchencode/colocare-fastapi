@@ -44,9 +44,9 @@
 
 ## API 文件截圖
 
-![ColoCare API 文件](docs/fastAPI.png)
-![ColoCare API 文件](docs/fastAPI-2.png)
-![ColoCare API 文件](docs/fastAPI-3.png)
+![ColoCare API 文件](docs/FastAPI.png)
+![ColoCare API 文件](docs/count-by-user.png)
+![ColoCare API 文件](docs/list-with-owner.png)
 
 ## 安裝與啟動
 
