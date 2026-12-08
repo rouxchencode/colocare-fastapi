@@ -95,6 +95,22 @@ pytest
 
 - CI：使用 GitHub Actions，每次 push 自動執行測試，並以 PostgreSQL service container 作為測試資料庫
 
+## 雲端部署（AWS EC2）
+
+使用 Docker Compose 將 FastAPI 與 PostgreSQL 部署到 AWS EC2（Ubuntu）。
+
+- 安全群組：SSH (22) 只開放自己的 IP，API (8000) 對外開放
+- 資料庫連接埠不對外開放
+- `SECRET_KEY` 放在伺服器的 `.env`，不上傳 GitHub
+
+啟動方式：
+
+    echo "SECRET_KEY=$(openssl rand -hex 32)" > .env
+    docker compose up -d --build
+
+![部署畫面](docs/aws-deploy.png)
+
+
 ## 作者
 
 Roux
