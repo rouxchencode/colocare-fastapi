@@ -18,6 +18,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: postgresql+psycopg://colocare:colocare@db:5432/colocare
+      SECRET_KEY: ${SECRET_KEY}
     depends_on:
       db:
         condition: service_healthy
