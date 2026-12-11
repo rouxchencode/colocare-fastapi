@@ -4,6 +4,12 @@
 
 大腸癌飲食管理系統的後端 API，使用 FastAPI + PostgreSQL 重新實作（原版為 Laravel + MySQL）。
 
+## 前端畫面
+
+前端用 Vue 3 + Vite 串接本 API：[colocare-vue](https://github.com/rouxchencode/colocare-vue)
+
+![前端畫面](docs/screenshot.png)
+
 ## 技術
 
 - Python、FastAPI
